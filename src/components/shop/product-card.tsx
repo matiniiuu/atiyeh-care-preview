@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Star, ShoppingBag, Eye, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -16,16 +16,19 @@ interface ProductCardProps {
 
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const { addToCart, subscriber } = useApp();
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
 
+  const selectedVariant = product.colorVariants?.[selectedVariantIdx];
+  const displayImage = selectedVariant?.image ?? product.image;
   const memberPrice = Math.round(product.price * (1 - product.memberDiscountPercent / 100));
 
   return (
-    <Card className="group flex flex-col overflow-hidden border-[#E3EAE7] bg-white rounded-2xl transition-colors hover:border-[#15806B]/40">
-      <div className="relative aspect-square overflow-hidden bg-[#F1F5F3]">
+    <Card className="group flex flex-col overflow-hidden border-[#EAE0E8] bg-white rounded-2xl transition-colors hover:border-[#5A246E]/45">
+      <div className="relative aspect-square overflow-hidden bg-[#F5EFF6]">
         <img
-          src={assetUrl(product.image)}
+          src={assetUrl(displayImage)}
           alt={product.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
         />
 
         <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-start">
@@ -33,10 +36,12 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             <Badge
               className={
                 product.badge === "پیشنهاد ویژه"
-                  ? "bg-[#FDF4F6] text-[#B55D6E] border border-[#B55D6E]/25"
-                  : product.badge === "جدید"
-                    ? "bg-[#0F3D33] text-white border-0"
-                    : "bg-white/95 text-[#0F3D33] border border-[#E3EAE7]"
+                  ? "bg-[#FDF2F4] text-[#97434E] border border-[#F3CCD0]"
+                  : product.badge === "قیمت کانال"
+                    ? "bg-[#C29B61] text-[#1D0D24] border-0 font-bold"
+                    : product.badge === "جدید"
+                      ? "bg-[#31153D] text-white border-0"
+                      : "bg-white/95 text-[#31153D] border border-[#EAE0E8]"
               }
             >
               {product.badge}
@@ -45,8 +50,8 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         </div>
 
         <div className="absolute top-3 left-3">
-          <Badge className="bg-white/95 text-[#0C1F1B] border border-[#E3EAE7] gap-1 text-[11px] font-semibold">
-            <Star className="size-3 fill-[#C8A25A] text-[#C8A25A]" />
+          <Badge className="bg-white/95 text-[#1D0D24] border border-[#EAE0E8] gap-1 text-[11px] font-semibold">
+            <Star className="size-3 fill-[#C29B61] text-[#C29B61]" />
             <span className="tabular-nums">{toPersianDigits(product.rating)}</span>
           </Badge>
         </div>
@@ -55,7 +60,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-[#0C1F1B] border border-[#E3EAE7] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all cursor-pointer hover:bg-[#0F3D33] hover:text-white"
+            className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-lg bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-[#1D0D24] border border-[#EAE0E8] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all cursor-pointer hover:bg-[#31153D] hover:text-white"
           >
             <Eye className="size-3.5" />
             <span>مشاهده سریع</span>
@@ -64,38 +69,70 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-4 space-y-3">
-        <div className="space-y-1 flex-1">
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[#738A84]">
-            <span>{product.category}</span>
+        <div className="space-y-1.5 flex-1">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[#86748E]">
+            <span className="font-medium text-[#5A246E]">{product.skinHairTag}</span>
             <span>{product.brand}</span>
           </div>
           <h3
             onClick={() => onQuickView?.(product)}
-            className={cnTitle(Boolean(onQuickView))}
+            className={`text-sm font-bold text-[#1D0D24] leading-6 line-clamp-2 ${
+              onQuickView ? "cursor-pointer hover:text-[#5A246E] transition-colors" : ""
+            }`}
           >
             {product.name}
           </h3>
-          <p className="text-xs text-[#4B635D] line-clamp-2 leading-5 pt-0.5">
+          <p className="text-xs text-[#5E4B66] line-clamp-2 leading-5">
             {product.shortDesc}
           </p>
+
+          {product.colorVariants && product.colorVariants.length > 0 && (
+            <div className="pt-1.5 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] text-[#5E4B66] font-medium truncate">
+                  رنگ: <strong className="text-[#31153D]">{selectedVariant?.name}</strong>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {product.colorVariants.map((variant, idx) => {
+                  const isActive = idx === selectedVariantIdx;
+                  return (
+                    <button
+                      key={variant.code}
+                      type="button"
+                      title={variant.name}
+                      aria-label={`انتخاب رنگ ${variant.name}`}
+                      onClick={() => setSelectedVariantIdx(idx)}
+                      className={`size-5 rounded-full border transition-all cursor-pointer ${
+                        isActive
+                          ? "ring-2 ring-[#31153D] ring-offset-1 border-white scale-110"
+                          : "border-[#DDD0DB] hover:scale-105"
+                      }`}
+                      style={{ backgroundColor: variant.hex }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
-        <div className="rounded-xl bg-[#F8FAF9] border border-[#E3EAE7] px-3 py-2 flex items-center justify-between text-[11px]">
-          <span className="flex items-center gap-1 text-[#0F3D33] font-medium">
-            <Sparkles className="size-3.5 text-[#C8A25A]" />
-            <span>قیمت مشترکین ({formatPercent(product.memberDiscountPercent)} تخفیف)</span>
+        <div className="rounded-xl bg-[#FAF7F9] border border-[#EAE0E8] px-3 py-2 flex items-center justify-between text-[11px]">
+          <span className="flex items-center gap-1 text-[#31153D] font-medium">
+            <Sparkles className="size-3.5 text-[#C29B61]" />
+            <span>مشترکین ({formatPercent(product.memberDiscountPercent)} تخفیف)</span>
           </span>
-          <span className="font-bold text-[#15806B] tabular-nums">{formatToman(memberPrice)}</span>
+          <span className="font-bold text-[#5A246E] tabular-nums">{formatToman(memberPrice)}</span>
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <div className="flex flex-col">
             {product.originalPrice && (
-              <span className="text-[11px] text-[#738A84] line-through tabular-nums">
+              <span className="text-[11px] text-[#86748E] line-through tabular-nums">
                 {formatToman(product.originalPrice)}
               </span>
             )}
-            <span className="text-sm font-extrabold text-[#0C1F1B] tabular-nums">
+            <span className="text-sm font-extrabold text-[#1D0D24] tabular-nums">
               {subscriber ? formatToman(memberPrice) : formatToman(product.price)}
             </span>
           </div>
@@ -103,8 +140,10 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           <Button
             type="button"
             size="sm"
-            onClick={() => addToCart(product.id, 1)}
-            className="h-9 px-3.5 bg-[#0F3D33] hover:bg-[#15806B] text-white gap-1.5 rounded-xl font-semibold"
+            onClick={() =>
+              addToCart(product.id, 1, selectedVariant?.name, selectedVariant?.image)
+            }
+            className="h-9 px-3.5 bg-[#31153D] hover:bg-[#5A246E] text-white gap-1.5 rounded-xl font-semibold"
           >
             <ShoppingBag className="size-3.5" />
             <span>افزودن</span>
@@ -113,10 +152,4 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       </div>
     </Card>
   );
-}
-
-function cnTitle(clickable: boolean) {
-  return `text-sm font-bold text-[#0C1F1B] leading-6 line-clamp-2 ${
-    clickable ? "cursor-pointer hover:text-[#15806B] transition-colors" : ""
-  }`;
 }

@@ -15,15 +15,15 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "آتیه‌کر | کارت تخفیف سلامت، بیمه و فروشگاه مراقبتی و آرایشی",
+  title: "گلوئلا لدورا | کارت تخفیف سلامت، پزشکان طرف قرارداد و فروشگاه مراقبتی",
   description:
-    "پلتفرم یکپارچه دریافت کارت تخفیف درمانی و بیمه، میز کار سوابق مشترکین و فروشگاه محصولات مراقبتی، بهداشتی و آرایشی.",
+    "سامانه جامع کارت تخفیف درمانی، بانک پزشکان طرف قرارداد و میز کار مشترکین همراه با فروشگاه تخصصی محصولات گیاهی مراقبتی و آرایشی لدورا گلوئلا.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" className={vazirmatn.variable}>
-      <body className="min-h-screen flex flex-col bg-[#F8FAF9] text-[#0C1F1B]">
+      <body className="min-h-screen flex flex-col bg-[#FAF7F9] text-[#1D0D24]">
         <AppProvider>
           <SiteHeader />
           <main className="flex-1">{children}</main>

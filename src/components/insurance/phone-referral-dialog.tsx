@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   MessageCircle,
   PhoneCall,
+  Send,
 } from "lucide-react";
 import {
   Dialog,
@@ -23,6 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { PHONE_REFERRALS } from "@/data/insurance";
+import { CHANNEL_META } from "@/data/products";
 import { useApp } from "@/context/app-context";
 import { toPersianDigits } from "@/lib/format";
 
@@ -66,12 +68,12 @@ export function PhoneReferralDialog() {
 
   return (
     <Dialog open={phoneModalOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-xl p-0 overflow-hidden gap-0 border-[#E3EAE7]">
-        <div className="bg-[#0F3D33] px-6 py-5 text-white">
+      <DialogContent className="sm:max-w-xl p-0 overflow-hidden gap-0 border-[#EAE0E8]">
+        <div className="bg-[#31153D] px-6 py-5 text-white">
           <DialogHeader className="text-right">
-            <div className="flex items-center gap-2 mb-1.5">
-              <Badge className="bg-[#C8A25A] text-[#0C1F1B] hover:bg-[#C8A25A] border-0 font-semibold">
-                ارجاع مستقیم صدور و مشاوره
+            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+              <Badge className="bg-[#C29B61] text-[#1D0D24] hover:bg-[#C29B61] border-0 font-bold">
+                ارجاع مستقیم صدور و هماهنگی نوبت
               </Badge>
               {phoneModalContext && (
                 <Badge variant="outline" className="border-white/25 text-white/90 bg-white/10">
@@ -80,10 +82,10 @@ export function PhoneReferralDialog() {
               )}
             </div>
             <DialogTitle className="text-lg font-bold text-white">
-              شماره‌های ثبت‌شده برای تهیه کارت تخفیف و بیمه
+              شماره‌های ثبت‌شده برای تهیه کارت تخفیف، بیمه و نوبت پزشکان
             </DialogTitle>
             <DialogDescription className="text-white/80 text-xs sm:text-sm leading-6">
-              صدور کارت سلامت آتیه‌کر و مشاوره بیمه‌نامه‌ها به صورت مستقیم از طریق شماره‌های رسمی زیر انجام می‌شود تا مناسب‌ترین طرح متناسب با نیاز شما فعال گردد.
+              صدور کارت سلامت گلوئلا، هماهنگی مطب پزشکان طرف قرارداد و مشاوره بیمه‌نامه‌ها مستقیماً از طریق شماره‌های رسمی زیر انجام می‌شود.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -95,26 +97,26 @@ export function PhoneReferralDialog() {
                 key={item.id}
                 className={`rounded-xl border p-4 transition-colors ${
                   item.isPrimary
-                    ? "border-[#15806B]/40 bg-[#F3FAF7]"
-                    : "border-[#E3EAE7] bg-[#F8FAF9]"
+                    ? "border-[#5A246E]/35 bg-[#F7F1F8]"
+                    : "border-[#EAE0E8] bg-[#FAF7F9]"
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-sm text-[#0C1F1B]">{item.department}</span>
+                      <span className="font-bold text-sm text-[#1D0D24]">{item.department}</span>
                       {item.isPrimary && (
-                        <Badge className="bg-[#15806B] text-white text-[11px]">خط اصلی صدور</Badge>
+                        <Badge className="bg-[#5A246E] text-white text-[11px]">خط اصلی صدور</Badge>
                       )}
                       {item.whatsappAvailable && (
-                        <Badge variant="outline" className="border-[#15806B]/30 text-[#15806B] text-[11px]">
+                        <Badge variant="outline" className="border-[#5A246E]/30 text-[#5A246E] text-[11px]">
                           <MessageCircle className="size-3 ml-1" />
                           واتساپ فعال
                         </Badge>
                       )}
                     </div>
-                    <p className="text-xs text-[#4B635D]">{item.specialist}</p>
-                    <p className="text-[11px] text-[#738A84] flex items-center gap-1.5">
+                    <p className="text-xs text-[#5E4B66]">{item.specialist}</p>
+                    <p className="text-[11px] text-[#86748E] flex items-center gap-1.5">
                       <Clock className="size-3.5 shrink-0" />
                       <span>{item.hours}</span>
                     </p>
@@ -124,7 +126,7 @@ export function PhoneReferralDialog() {
                     <a
                       href={`tel:${item.phone}`}
                       dir="ltr"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D33] px-3.5 py-2 text-sm font-bold text-white tabular-nums hover:bg-[#15806B] transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#31153D] px-3.5 py-2 text-sm font-bold text-white tabular-nums hover:bg-[#5A246E] transition-colors"
                     >
                       <Phone className="size-3.5" />
                       <span>{item.displayPhone}</span>
@@ -135,12 +137,12 @@ export function PhoneReferralDialog() {
                       size="icon"
                       onClick={() => handleCopy(item.id, item.displayPhone)}
                       aria-label={`کپی شماره ${item.displayPhone}`}
-                      className="h-9 w-9 border-[#D6E0DC]"
+                      className="h-9 w-9 border-[#DDD0DB]"
                     >
                       {copiedId === item.id ? (
-                        <Check className="size-4 text-[#15806B]" />
+                        <Check className="size-4 text-[#5A246E]" />
                       ) : (
-                        <Copy className="size-4 text-[#4B635D]" />
+                        <Copy className="size-4 text-[#5E4B66]" />
                       )}
                     </Button>
                   </div>
@@ -149,23 +151,36 @@ export function PhoneReferralDialog() {
             ))}
           </div>
 
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EAE0E8] bg-[#FAF7F9] px-4 py-3 text-xs">
+            <span className="text-[#5E4B66]">مشاوره آنلاین از طریق تلگرام رسمی کانال:</span>
+            <a
+              href={CHANNEL_META.telegramOrder}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-bold text-[#5A246E] hover:underline"
+            >
+              <Send className="size-3.5" />
+              <span dir="ltr">{CHANNEL_META.telegramHandle}</span>
+            </a>
+          </div>
+
           <Separator />
 
           {submittedRef ? (
-            <div className="rounded-xl border border-[#15806B]/30 bg-[#F3FAF7] p-4 space-y-2 text-center">
-              <div className="mx-auto size-10 rounded-full bg-[#15806B]/15 text-[#15806B] flex items-center justify-center">
+            <div className="rounded-xl border border-[#5A246E]/30 bg-[#F7F1F8] p-4 space-y-2 text-center">
+              <div className="mx-auto size-10 rounded-full bg-[#5A246E]/15 text-[#5A246E] flex items-center justify-center">
                 <ShieldCheck className="size-5" />
               </div>
-              <p className="font-bold text-sm text-[#0C1F1B]">
+              <p className="font-bold text-sm text-[#1D0D24]">
                 درخواست شما با موفقیت ثبت شد
               </p>
-              <p className="text-xs text-[#4B635D] leading-6">
+              <p className="text-xs text-[#5E4B66] leading-6">
                 کارشناسان صدور حداکثر ظرف ۳۰ دقیقه با شماره{" "}
-                <span dir="ltr" className="font-semibold text-[#0C1F1B] tabular-nums">
+                <span dir="ltr" className="font-semibold text-[#1D0D24] tabular-nums">
                   {mobile}
                 </span>{" "}
                 تماس می‌گیرند. کد پیگیری:{" "}
-                <span dir="ltr" className="font-bold text-[#15806B] tabular-nums">
+                <span dir="ltr" className="font-bold text-[#5A246E] tabular-nums">
                   {submittedRef}
                 </span>
               </p>
@@ -182,17 +197,17 @@ export function PhoneReferralDialog() {
           ) : (
             <form onSubmit={handleCallbackSubmit} className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-bold text-[#0C1F1B] flex items-center gap-1.5">
-                  <PhoneCall className="size-4 text-[#15806B]" />
+                <p className="text-sm font-bold text-[#1D0D24] flex items-center gap-1.5">
+                  <PhoneCall className="size-4 text-[#5A246E]" />
                   <span>یا درخواست تماس فوری کارشناس ثبت کنید</span>
                 </p>
-                <span className="text-[11px] text-[#738A84]">
+                <span className="text-[11px] text-[#86748E]">
                   {toPersianDigits("پاسخگویی در کمتر از ۳۰ دقیقه")}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="ref-fullname" className="text-xs text-[#4B635D]">
+                  <Label htmlFor="ref-fullname" className="text-xs text-[#5E4B66]">
                     نام و نام خانوادگی
                   </Label>
                   <Input
@@ -200,11 +215,11 @@ export function PhoneReferralDialog() {
                     placeholder="مثلاً: رضا محمدی"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="h-9 bg-[#F8FAF9]"
+                    className="h-9 bg-[#FAF7F9]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="ref-mobile" className="text-xs text-[#4B635D]">
+                  <Label htmlFor="ref-mobile" className="text-xs text-[#5E4B66]">
                     شماره تماس جهت هماهنگی
                   </Label>
                   <Input
@@ -213,15 +228,15 @@ export function PhoneReferralDialog() {
                     placeholder="0912..."
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
-                    className="h-9 bg-[#F8FAF9] text-left tabular-nums"
+                    className="h-9 bg-[#FAF7F9] text-left tabular-nums"
                   />
                 </div>
               </div>
               <div className="flex items-center justify-between gap-3 pt-1">
-                <p className="text-[11px] text-[#738A84]">
+                <p className="text-[11px] text-[#86748E]">
                   بدون نیاز به پرداخت آنلاین؛ صدور پس از تایید تلفنی
                 </p>
-                <Button type="submit" className="bg-[#15806B] hover:bg-[#0F3D33] text-white h-9 px-5">
+                <Button type="submit" className="bg-[#5A246E] hover:bg-[#31153D] text-white h-9 px-5">
                   ثبت درخواست تماس
                 </Button>
               </div>

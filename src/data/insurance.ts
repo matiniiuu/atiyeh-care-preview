@@ -24,12 +24,38 @@ export interface CardPlan {
 export interface PartnerCenter {
   id: string;
   name: string;
-  category: "دندانپزشکی" | "پوست و زیبایی" | "پزشک متخصص" | "آزمایشگاه و تصویربرداری" | "داروخانه و سلامت";
+  category:
+    | "دندانپزشکی"
+    | "پوست و زیبایی"
+    | "پزشک متخصص"
+    | "آزمایشگاه و تصویربرداری"
+    | "داروخانه و سلامت";
   city: "تهران" | "کرج" | "اصفهان" | "شیراز";
   discountPercent: number;
   address: string;
   rating: number;
   verified: boolean;
+}
+
+export interface PartnerDoctor {
+  id: string;
+  fullName: string;
+  specialty:
+    | "دندانپزشک"
+    | "پوست، مو و زیبایی"
+    | "متخصص عمومی"
+    | "زنان و زیبایی"
+    | "داخلی و دیابت"
+    | "کلیه و مجاری ادراری"
+    | "ریوی"
+    | "متخصصین VIP";
+  subSpecialty: string;
+  medicalCode: string;
+  city: "تهران" | "کرج" | "اصفهان" | "شیراز";
+  clinicName: string;
+  address: string;
+  schedule: string;
+  discountPercent: number;
 }
 
 export interface UsageRecord {
@@ -81,8 +107,8 @@ export const PHONE_REFERRALS: PhoneReferral[] = [
     id: "sales-main",
     phone: "02133787405",
     displayPhone: "021-33787405",
-    department: "واحد صدور کارت تخفیف و مشاوره بیمه",
-    specialist: "کارشناسان ثبت‌نام و صدور آنی",
+    department: "واحد صدور کارت تخفیف سلامت و مشاوره بیمه",
+    specialist: "کارشناسان ثبت‌نام و صدور آنی کارت",
     hours: "شنبه تا چهارشنبه ۹ تا ۱۸ | پنجشنبه‌ها ۹ تا ۱۴",
     isPrimary: true,
   },
@@ -90,16 +116,16 @@ export const PHONE_REFERRALS: PhoneReferral[] = [
     id: "support-centers",
     phone: "02133792854",
     displayPhone: "021-33792854",
-    department: "پشتیبانی مشترکین و معرفی مراکز طرف قرارداد",
-    specialist: "امور قراردادها و پیگیری سوابق",
+    department: "معرفی پزشکان، مراکز طرف قرارداد و پیگیری سوابق",
+    specialist: "امور قراردادهای پزشکی و هماهنگی نوبت",
     hours: "همه‌روزه ۹ تا ۲۰ (به‌جز ایام تعطیل)",
   },
   {
     id: "fast-mobile",
     phone: "09192397886",
     displayPhone: "0919-239-7886",
-    department: "مشاوره فوری تلفنی و ثبت‌نام واتساپ",
-    specialist: "پاسخگویی سریع صدور و تمدید",
+    department: "مشاوره فوری تلفنی، واتساپ و تمدید اشتراک",
+    specialist: "پاسخگویی سریع صدور کارت و بیمه‌نامه‌ها",
     hours: "پاسخگویی مستقیم ۸ تا ۲۲",
     whatsappAvailable: true,
   },
@@ -109,12 +135,12 @@ export const CARD_PLANS: CardPlan[] = [
   {
     id: "silver-individual",
     name: "کارت نقره‌ای",
-    subtitle: "مناسب استفاده انفرادی و ویزیت‌های دوره‌ای",
+    subtitle: "مناسب استفاده انفرادی و ویزیت‌های دوره‌ای پزشکان",
     annualFee: 690000,
     discountRange: "۳۰٪ تا ۴۵٪",
     coverageType: "۱ نفر (انفرادی)",
     features: [
-      "تخفیف ۳۰ تا ۴۵ درصدی در کلینیک‌های دندانپزشکی و پزشکی",
+      "تخفیف ۳۰ تا ۴۵ درصدی در مطب پزشکان، دندانپزشکی و آزمایشگاه",
       "اعتبار یک‌ساله با دفعات مراجعه نامحدود",
       "قابل استفاده هم‌زمان در کنار بیمه‌های پایه و تکمیلی",
       "دسترسی کامل به میز کار مشترکین و سوابق مراجعات",
@@ -129,26 +155,173 @@ export const CARD_PLANS: CardPlan[] = [
     coverageType: "تا ۴ عضو خانواده",
     popular: true,
     features: [
-      "تخفیف ۳۵ تا ۵۵ درصدی در بیش از ۴۵۰ مرکز درمانی و زیبایی",
+      "تخفیف ۳۵ تا ۵۵ درصدی نزد بیش از ۴۵۰ پزشک و مرکز طرف قرارداد",
       "پوشش تا ۴ نفر از اعضای خانواده با یک اشتراک سالانه",
-      "۱۰٪ تخفیف اضافه در فروشگاه محصولات مراقبتی و بهداشتی",
-      "اولویت نوبت‌دهی در مراکز دندانپزشکی، آزمایشگاه و جراحی",
+      "۱۰٪ تا ۱۵٪ تخفیف اضافه در فروشگاه محصولات لدورا گلوئلا",
+      "اولویت نوبت‌دهی در مراکز دندانپزشکی، پوست و جراحی",
     ],
   },
   {
     id: "diamond-vip",
     name: "کارت الماس VIP",
-    subtitle: "ویژه خدمات تخصصی زیبایی، ایمپلنت و مشاوره بیمه تکمیلی",
+    subtitle: "ویژه متخصصین VIP، خدمات زیبایی و مشاوره بیمه تکمیلی",
     annualFee: 1850000,
     discountRange: "۴۰٪ تا ۶۰٪",
     coverageType: "تا ۵ نفر + مشاور اختصاصی",
     vip: true,
     features: [
-      "حداکثر تخفیف ۴۰ تا ۶۰ درصدی در کلینیک‌های VIP پوست، مو و دندان",
-      "۱۵٪ تخفیف ویژه مشترکین در فروشگاه آرایشی و مراقبتی",
-      "تخفیف دستمزد پزشکان متخصص جراحی و زیبایی",
+      "حداکثر تخفیف ۴۰ تا ۶۰ درصدی در مطب متخصصین VIP و کلینیک‌های زیبایی",
+      "۱۵٪ تخفیف ویژه مشترکین در فروشگاه آرایشی و مراقبتی لدورا",
+      "تخفیف دستمزد پزشکان جراح، اسلیو معده، ایمپلنت و زیبایی",
       "کارشناس اختصاصی بیمه‌های تکمیلی، خودرو و عمر",
     ],
+  },
+];
+
+export const PARTNER_DOCTORS: PartnerDoctor[] = [
+  {
+    id: "dr-kamrani",
+    fullName: "دکتر سهراب کامرانی",
+    specialty: "دندانپزشک",
+    subSpecialty: "جراح دندانپزشک، ایمپلنت و لمینت زیبایی",
+    medicalCode: "138420",
+    city: "تهران",
+    clinicName: "درمانگاه دندانپزشکی تخصصی آرامیس",
+    address: "تهران، خیابان شریعتی، بالاتر از میرداماد، پلاک ۱۲۸، طبقه دوم",
+    schedule: "شنبه تا چهارشنبه ۱۵ تا ۲۰",
+    discountPercent: 45,
+  },
+  {
+    id: "dr-farahani",
+    fullName: "دکتر نیلوفر فراهانی",
+    specialty: "پوست، مو و زیبایی",
+    subSpecialty: "متخصص پوست و مو، لیزر درمانی و مزوتراپی",
+    medicalCode: "152904",
+    city: "تهران",
+    clinicName: "مرکز تخصصی پوست و زیبایی مهرآفرین",
+    address: "تهران، جردن، بلوار ناهید شرقی، پلاک ۳۴، واحد ۴",
+    schedule: "یکشنبه تا پنجشنبه ۱۱ تا ۱۹",
+    discountPercent: 40,
+  },
+  {
+    id: "dr-shafiei",
+    fullName: "دکتر امیرحسین شفیعی",
+    specialty: "داخلی و دیابت",
+    subSpecialty: "فوق تخصص غدد، متابولیسم و کنترل دیابت",
+    medicalCode: "119385",
+    city: "تهران",
+    clinicName: "کلینیک فوق تخصصی راز",
+    address: "تهران، بلوار کشاورز، تقاطع کارگر شمالی، ساختمان پزشکان، طبقه ۳",
+    schedule: "شنبه، دوشنبه و چهارشنبه ۱۶ تا ۲۰",
+    discountPercent: 40,
+  },
+  {
+    id: "dr-azimi",
+    fullName: "دکتر مژگان عظیمی",
+    specialty: "زنان و زیبایی",
+    subSpecialty: "متخصص زنان، زایمان و جراحی‌های ترمیمی زیبایی",
+    medicalCode: "144712",
+    city: "تهران",
+    clinicName: "مرکز پزشکی بانوان پردیس",
+    address: "تهران، سعادت‌آباد، میدان کاج، ابتدای سرو غربی، پلاک ۱۹",
+    schedule: "شنبه تا چهارشنبه ۱۰ تا ۱۴ و ۱۶ تا ۱۹",
+    discountPercent: 45,
+  },
+  {
+    id: "dr-behrouzi",
+    fullName: "دکتر کیوان بهروزی",
+    specialty: "دندانپزشک",
+    subSpecialty: "متخصص درمان ریشه (اندو) و ترمیمی",
+    medicalCode: "149830",
+    city: "تهران",
+    clinicName: "کلینیک دندانپزشکی باران",
+    address: "تهران، پیروزی، روبه‌روی مترو نبرد، مجتمع پزشکی باران، طبقه ۱",
+    schedule: "همه‌روزه ۹ تا ۲۱",
+    discountPercent: 50,
+  },
+  {
+    id: "dr-mokhtari",
+    fullName: "دکتر فرهاد مختاری",
+    specialty: "کلیه و مجاری ادراری",
+    subSpecialty: "فوق تخصص نفرولوژی و درمان بیماری‌های کلیه",
+    medicalCode: "108541",
+    city: "تهران",
+    clinicName: "مجتمع تخصصی شفا",
+    address: "تهران، خیابان ولیعصر، بالاتر از پارک ساعی، کوچه ساعی، پلاک ۷",
+    schedule: "یکشنبه و سه‌شنبه ۱۵:۳۰ تا ۱۹:۳۰",
+    discountPercent: 35,
+  },
+  {
+    id: "dr-rahimi",
+    fullName: "دکتر پگاه رحیمی",
+    specialty: "ریوی",
+    subSpecialty: "فوق تخصص ریه، آلرژی و مراقبت‌های تنفسی",
+    medicalCode: "126719",
+    city: "کرج",
+    clinicName: "کلینیک تخصصی تنفس البرز",
+    address: "کرج، گوهردشت، خیابان آزادی، نبش پنجم غربی، ساختمان رازی",
+    schedule: "شنبه تا سه‌شنبه ۱۶ تا ۲۰",
+    discountPercent: 40,
+  },
+  {
+    id: "dr-rostami",
+    fullName: "دکتر بابک رستمی",
+    specialty: "متخصصین VIP",
+    subSpecialty: "جراح لاپاراسکوپی، اسلیو معده و جراحی چاقی",
+    medicalCode: "112408",
+    city: "تهران",
+    clinicName: "کلینیک جراحی تخصصی آتیه",
+    address: "تهران، زعفرانیه، خیابان مقدس اردبیلی، نبش خیابان پسیان، پلاک ۲۲",
+    schedule: "دوشنبه و چهارشنبه ۱۷ تا ۲۱ (با هماهنگی تلفنی)",
+    discountPercent: 55,
+  },
+  {
+    id: "dr-kiani",
+    fullName: "دکتر هومن کیانی",
+    specialty: "متخصص عمومی",
+    subSpecialty: "پزشک عمومی، چکاپ خانواده و طب پیشگیری",
+    medicalCode: "165310",
+    city: "کرج",
+    clinicName: "درمانگاه شبانه‌روزی مهرگان",
+    address: "کرج، مهرشهر، بلوار شهرداری، نبش خیابان ۱۰۵",
+    schedule: "همه‌روزه ۸ تا ۲۲",
+    discountPercent: 45,
+  },
+  {
+    id: "dr-tavakoli",
+    fullName: "دکتر مریم توکلی",
+    specialty: "پوست، مو و زیبایی",
+    subSpecialty: "پزشک زیبایی، فیشال درمانی و جوانسازی پوست",
+    medicalCode: "158922",
+    city: "اصفهان",
+    clinicName: "کلینیک زیبایی و مراقبت‌های درمانی نور",
+    address: "اصفهان، خیابان چهارباغ بالا، مجتمع پزشکی کوثر، طبقه چهارم",
+    schedule: "شنبه تا چهارشنبه ۱۰ تا ۱۹",
+    discountPercent: 45,
+  },
+  {
+    id: "dr-ghasemi",
+    fullName: "دکتر آرش قاسمی",
+    specialty: "دندانپزشک",
+    subSpecialty: "ارتودنسی و طراحی لبخند دیجیتال",
+    medicalCode: "147055",
+    city: "اصفهان",
+    clinicName: "کلینیک دندانپزشکی سپهر",
+    address: "اصفهان، خیابان شیخ صدوق شمالی، نرسیده به چهارراه وکلا، پلاک ۶۱",
+    schedule: "یکشنبه تا پنجشنبه ۱۵ تا ۲۰",
+    discountPercent: 40,
+  },
+  {
+    id: "dr-saadat",
+    fullName: "دکتر نازنین سعادت",
+    specialty: "زنان و زیبایی",
+    subSpecialty: "متخصص زنان، مراقبت‌های بارداری و لیزر زیبایی",
+    medicalCode: "151290",
+    city: "شیراز",
+    clinicName: "مطب تخصصی حافظ",
+    address: "شیراز، خیابان زند، روبه‌روی بیمارستان شهید فقیهی، ساختمان پزشکان پارس",
+    schedule: "شنبه تا چهارشنبه ۱۶ تا ۲۰",
+    discountPercent: 40,
   },
 ];
 
@@ -169,7 +342,7 @@ export const PARTNER_CENTERS: PartnerCenter[] = [
     category: "دندانپزشکی",
     city: "تهران",
     discountPercent: 50,
-    address: "تهران، سعادت‌آباد، میدان کاج، خیابان سرو غربی",
+    address: "تهران، پیروزی، روبه‌روی مترو نبرد، مجتمع پزشکی باران",
     rating: 4.8,
     verified: true,
   },
@@ -242,7 +415,7 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
     fullName: "علی رضایی",
     nationalCode: "0018493215",
     mobile: "09123489012",
-    memberCode: "ATY-406-8821",
+    memberCode: "GLW-406-8821",
     cardNumber: "6219-8610-4429-1085",
     planName: "کارت طلایی خانوادگی",
     planTier: "gold",
@@ -258,7 +431,7 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
       {
         id: "rec-101",
         date: "۱۴۰۵/۰۹/۱۰",
-        centerName: "درمانگاه دندانپزشکی تخصصی آرامیس",
+        centerName: "درمانگاه آرامیس — دکتر سهراب کامرانی",
         category: "دندانپزشکی",
         service: "جرم‌گیری، بروساژ و ترمیم کامپوزیت دندان",
         originalAmount: 4200000,
@@ -266,12 +439,12 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
         paidAmount: 2310000,
         savedAmount: 1890000,
         status: "تایید شده",
-        trackingCode: "AT-984210",
+        trackingCode: "GL-984210",
       },
       {
         id: "rec-102",
         date: "۱۴۰۵/۰۸/۲۴",
-        centerName: "مرکز تخصصی پوست، مو و لیزر مهرآفرین",
+        centerName: "مرکز مهرآفرین — دکتر نیلوفر فراهانی",
         category: "پوست و زیبایی",
         service: "فیشال درمانی و مشاوره تخصصی مراقبت پوست",
         originalAmount: 2600000,
@@ -279,25 +452,25 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
         paidAmount: 1560000,
         savedAmount: 1040000,
         status: "تسویه شده",
-        trackingCode: "AT-973104",
+        trackingCode: "GL-973104",
       },
       {
         id: "rec-103",
         date: "۱۴۰۵/۰۸/۰۷",
         centerName: "آزمایشگاه تشخیص طبی و پاتوبیولوژی پارس",
         category: "آزمایشگاه و تصویربرداری",
-        service: "چکاپ کامل خون، تیروئید و ویتامین D",
+        service: "چکاپ کامل خون، تیروئید (TSH) و ویتامین D",
         originalAmount: 1950000,
         discountPercent: 35,
         paidAmount: 1267500,
         savedAmount: 682500,
         status: "تسویه شده",
-        trackingCode: "AT-961882",
+        trackingCode: "GL-961882",
       },
       {
         id: "rec-104",
         date: "۱۴۰۵/۰۷/۱۹",
-        centerName: "کلینیک دندانپزشکی و ایمپلنت باران",
+        centerName: "کلینیک باران — دکتر کیوان بهروزی",
         category: "دندانپزشکی",
         service: "عصب‌کشی تخصصی دوکاناله (مریم کریمی)",
         originalAmount: 6800000,
@@ -305,20 +478,20 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
         paidAmount: 3400000,
         savedAmount: 3400000,
         status: "تایید شده",
-        trackingCode: "AT-948215",
+        trackingCode: "GL-948215",
       },
       {
         id: "rec-105",
         date: "۱۴۰۵/۰۶/۲۸",
-        centerName: "کلینیک فوق تخصصی داخلی، دیابت و غدد راز",
+        centerName: "کلینیک راز — دکتر امیرحسین شفیعی",
         category: "پزشک متخصص",
-        service: "ویزیت فوق تخصصی غدد و تنظیم رژیم درمانی",
+        service: "ویزیت فوق تخصصی غدد و تنظیم رژیم درمانی دیابت",
         originalAmount: 950000,
         discountPercent: 40,
         paidAmount: 570000,
         savedAmount: 380000,
         status: "تسویه شده",
-        trackingCode: "AT-930471",
+        trackingCode: "GL-930471",
       },
       {
         id: "rec-106",
@@ -331,14 +504,14 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
         paidAmount: 980000,
         savedAmount: 420000,
         status: "در حال بررسی",
-        trackingCode: "AT-918033",
+        trackingCode: "GL-918033",
       },
     ],
     insurancePolicies: [
       {
         id: "pol-1",
         title: "بیمه تکمیلی درمان خانواده (طرح طلایی)",
-        insurer: "بیمه آسیا با پوشش مکمل آتیه",
+        insurer: "بیمه آسیا با پوشش مکمل گلوئلا",
         policyNumber: "INS-405-992841",
         startDate: "۱۴۰۵/۰۱/۱۵",
         endDate: "۱۴۰۶/۰۱/۱۵",
@@ -349,7 +522,7 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
       {
         id: "pol-2",
         title: "بیمه شخص ثالث و بدنه خودرو",
-        insurer: "بیمه ایران — کارگزاری آتیه",
+        insurer: "بیمه ایران — کارگزاری گلوئلا",
         policyNumber: "INS-405-441092",
         startDate: "۱۴۰۴/۱۲/۰۱",
         endDate: "۱۴۰۵/۱۲/۰۱",
@@ -376,7 +549,7 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
     fullName: "سارا محمدی",
     nationalCode: "0024819204",
     mobile: "09127745109",
-    memberCode: "ATY-406-9140",
+    memberCode: "GLW-406-9140",
     cardNumber: "6219-8610-7741-5520",
     planName: "کارت الماس VIP",
     planTier: "diamond",
@@ -391,20 +564,20 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
       {
         id: "rec-201",
         date: "۱۴۰۵/۰۹/۰۸",
-        centerName: "کلینیک زیبایی و مراقبت‌های درمانی نور",
+        centerName: "کلینیک نور — دکتر مریم توکلی",
         category: "پوست و زیبایی",
         service: "مزوتراپی جوان‌سازی و پک مراقبت پس از درمان",
         originalAmount: 5500000,
-        discountPercent: 55,
-        paidAmount: 2475000,
-        savedAmount: 3025000,
+        discountPercent: 45,
+        paidAmount: 3025000,
+        savedAmount: 2475000,
         status: "تایید شده",
-        trackingCode: "AT-991402",
+        trackingCode: "GL-991402",
       },
       {
         id: "rec-202",
         date: "۱۴۰۵/۰۸/۱۹",
-        centerName: "کلینیک دندانپزشکی و ایمپلنت باران",
+        centerName: "کلینیک باران — دکتر کیوان بهروزی",
         category: "دندانپزشکی",
         service: "بلیچینگ و زیبایی لبخند",
         originalAmount: 7200000,
@@ -412,12 +585,12 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
         paidAmount: 3600000,
         savedAmount: 3600000,
         status: "تسویه شده",
-        trackingCode: "AT-978510",
+        trackingCode: "GL-978510",
       },
       {
         id: "rec-203",
         date: "۱۴۰۵/۰۷/۳۰",
-        centerName: "درمانگاه دندانپزشکی تخصصی آرامیس",
+        centerName: "درمانگاه آرامیس — دکتر سهراب کامرانی",
         category: "دندانپزشکی",
         service: "معاینه تخصصی و جرم‌گیری دوره شش‌ماهه",
         originalAmount: 1800000,
@@ -425,14 +598,14 @@ export const DEMO_SUBSCRIBERS: SubscriberProfile[] = [
         paidAmount: 990000,
         savedAmount: 810000,
         status: "تسویه شده",
-        trackingCode: "AT-956201",
+        trackingCode: "GL-956201",
       },
     ],
     insurancePolicies: [
       {
         id: "pol-201",
         title: "بیمه تکمیلی درمان VIP",
-        insurer: "بیمه دی — پوشش اختصاصی آتیه",
+        insurer: "بیمه دی — پوشش اختصاصی گلوئلا",
         policyNumber: "INS-405-774120",
         startDate: "۱۴۰۵/۰۲/۱۰",
         endDate: "۱۴۰۶/۰۲/۱۰",

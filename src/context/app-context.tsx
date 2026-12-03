@@ -15,6 +15,8 @@ import { PRODUCTS, type Product } from "@/data/products";
 export interface CartItem {
   productId: string;
   quantity: number;
+  variantLabel?: string;
+  variantImage?: string;
 }
 
 interface AppContextValue {
@@ -26,9 +28,14 @@ interface AppContextValue {
   cartCount: number;
   cartOpen: boolean;
   setCartOpen: (open: boolean) => void;
-  addToCart: (productId: string, qty?: number) => void;
-  updateCartQty: (productId: string, qty: number) => void;
-  removeFromCart: (productId: string) => void;
+  addToCart: (
+    productId: string,
+    qty?: number,
+    variantLabel?: string,
+    variantImage?: string
+  ) => void;
+  updateCartQty: (productId: string, qty: number, variantLabel?: string) => void;
+  removeFromCart: (productId: string, variantLabel?: string) => void;
   clearCart: () => void;
   phoneModalOpen: boolean;
   phoneModalContext: string | null;
@@ -36,14 +43,18 @@ interface AppContextValue {
   closePhoneReferral: () => void;
   toastMessage: string | null;
   showToast: (message: string) => void;
-  getCartItemsDetailed: () => Array<{ product: Product; quantity: number }>;
+  getCartItemsDetailed: () => Array<{
+    product: Product;
+    quantity: number;
+    variantLabel?: string;
+    variantImage?: string;
+  }>;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const SUBSCRIBER_STORAGE_KEY = "atiyeh_subscriber_v1";
-const CART_STORAGE_KEY = "atiyeh_cart_v1";
-
+const SUBSCRIBER_STORAGE_KEY = "glowella_subscriber_v1";
+const CART_STORAGE_KEY = "glowella_cart_v1";
 const emptySubscribe = () => () => {};
 
 function readInitialSubscriber(): SubscriberProfile | null {
@@ -76,6 +87,10 @@ function readInitialCart(): CartItem[] {
   } catch {
     return [];
   }
+}
+
+function sameItem(a: CartItem, productId: string, variantLabel?: string) {
+  return a.productId === productId && (a.variantLabel ?? "") === (variantLabel ?? "");
 }
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
@@ -140,7 +155,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         (item) => item.username.toLowerCase() === cleanUser && item.password === password.trim()
       );
       if (!matched) {
-        return { ok: false, error: "نام کاربری یا رمز عبور اشتباه است. لطفاً اطلاعات نمونه را بررسی کنید." };
+        return {
+          ok: false,
+          error: "نام کاربری یا رمز عبور اشتباه است. لطفاً اطلاعات نمونه را بررسی کنید.",
+        };
       }
       setSubscriber(matched);
       showToast(`خوش آمدید، ${matched.fullName}`);
@@ -155,31 +173,46 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [showToast]);
 
   const addToCart = useCallback(
-    (productId: string, qty = 1) => {
+    (productId: string, qty = 1, variantLabel?: string, variantImage?: string) => {
       const product = PRODUCTS.find((p) => p.id === productId);
       if (!product) return;
+      const defaultVariant = product.colorVariants?.[0];
+      const finalLabel = variantLabel ?? defaultVariant?.name;
+      const finalImage = variantImage ?? defaultVariant?.image;
+
       setCart((prev) => {
-        const existing = prev.find((i) => i.productId === productId);
+        const existing = prev.find((i) => sameItem(i, productId, finalLabel));
         if (existing) {
-          return prev.map((i) => (i.productId === productId ? { ...i, quantity: i.quantity + qty } : i));
+          return prev.map((i) =>
+            sameItem(i, productId, finalLabel) ? { ...i, quantity: i.quantity + qty } : i
+          );
         }
-        return [...prev, { productId, quantity: qty }];
+        return [
+          ...prev,
+          { productId, quantity: qty, variantLabel: finalLabel, variantImage: finalImage },
+        ];
       });
-      showToast(`«${product.name}» به سبد خرید اضافه شد.`);
+      showToast(
+        finalLabel
+          ? `«${product.name}» (${finalLabel}) به سبد خرید اضافه شد.`
+          : `«${product.name}» به سبد خرید اضافه شد.`
+      );
     },
     [showToast]
   );
 
-  const updateCartQty = useCallback((productId: string, qty: number) => {
+  const updateCartQty = useCallback((productId: string, qty: number, variantLabel?: string) => {
     if (qty <= 0) {
-      setCart((prev) => prev.filter((i) => i.productId !== productId));
+      setCart((prev) => prev.filter((i) => !sameItem(i, productId, variantLabel)));
       return;
     }
-    setCart((prev) => prev.map((i) => (i.productId === productId ? { ...i, quantity: qty } : i)));
+    setCart((prev) =>
+      prev.map((i) => (sameItem(i, productId, variantLabel) ? { ...i, quantity: qty } : i))
+    );
   }, []);
 
-  const removeFromCart = useCallback((productId: string) => {
-    setCart((prev) => prev.filter((i) => i.productId !== productId));
+  const removeFromCart = useCallback((productId: string, variantLabel?: string) => {
+    setCart((prev) => prev.filter((i) => !sameItem(i, productId, variantLabel)));
   }, []);
 
   const clearCart = useCallback(() => {
@@ -198,12 +231,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const cartCount = useMemo(() => cart.reduce((acc, item) => acc + item.quantity, 0), [cart]);
 
   const getCartItemsDetailed = useCallback(() => {
-    return cart
-      .map((item) => {
-        const product = PRODUCTS.find((p) => p.id === item.productId);
-        return product ? { product, quantity: item.quantity } : null;
-      })
-      .filter((entry): entry is { product: Product; quantity: number } => entry !== null);
+    const result: Array<{
+      product: Product;
+      quantity: number;
+      variantLabel?: string;
+      variantImage?: string;
+    }> = [];
+    for (const item of cart) {
+      const product = PRODUCTS.find((p) => p.id === item.productId);
+      if (product) {
+        result.push({
+          product,
+          quantity: item.quantity,
+          variantLabel: item.variantLabel,
+          variantImage: item.variantImage,
+        });
+      }
+    }
+    return result;
   }, [cart]);
 
   const value = useMemo<AppContextValue>(
@@ -257,9 +302,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-5 z-50 flex items-center gap-2.5 rounded-xl border border-[#15806B]/25 bg-[#0F3D33] px-4 py-3 text-sm font-medium text-white shadow-lg animate-in fade-in slide-in-from-bottom-3 duration-200"
+          className="fixed bottom-5 left-5 z-50 flex items-center gap-2.5 rounded-xl border border-[#5A246E]/35 bg-[#31153D] px-4 py-3 text-sm font-medium text-white shadow-lg animate-in fade-in slide-in-from-bottom-3 duration-200"
         >
-          <span className="size-2 rounded-full bg-[#C8A25A]" />
+          <span className="size-2 rounded-full bg-[#C29B61]" />
           <span>{toastMessage}</span>
         </div>
       )}

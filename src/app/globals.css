@@ -32,25 +32,27 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
+/* Exported Palette from t.me/pmlm_lnav (LDORA Glowella):
+   Primary Royal Plum: #31153D | Interactive Plum: #5A246E | Antique Gold: #C29B61 | Velvet Berry Rose: #97434E */
 :root {
-  --background: #F8FAF9;
-  --foreground: #0C1F1B;
+  --background: #FAF7F9;
+  --foreground: #1D0D24;
   --card: #FFFFFF;
-  --card-foreground: #0C1F1B;
+  --card-foreground: #1D0D24;
   --popover: #FFFFFF;
-  --popover-foreground: #0C1F1B;
-  --primary: #0F3D33;
+  --popover-foreground: #1D0D24;
+  --primary: #31153D;
   --primary-foreground: #FFFFFF;
-  --secondary: #EDF3F0;
-  --secondary-foreground: #0F3D33;
-  --muted: #F1F5F3;
-  --muted-foreground: #4B635D;
-  --accent: #E6F2EE;
-  --accent-foreground: #0F3D33;
+  --secondary: #F3ECF4;
+  --secondary-foreground: #31153D;
+  --muted: #F5EFF6;
+  --muted-foreground: #5E4B66;
+  --accent: #EFE4F1;
+  --accent-foreground: #31153D;
   --destructive: #C53944;
-  --border: #E3EAE7;
-  --input: #D6E0DC;
-  --ring: #15806B;
+  --border: #EAE0E8;
+  --input: #DDD0DB;
+  --ring: #5A246E;
   --radius: 0.75rem;
 }
 
